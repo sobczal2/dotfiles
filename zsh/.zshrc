@@ -23,7 +23,7 @@ alias lt='eza -a --tree --level=1 --icons'
 
 # Set-up FZF key bindings (CTRL R for fuzzy history finder)
 source <(fzf --zsh)
-export FZF_ALT_C_COMMAND='fd --type d --hidden --follow --exclude .git'
+export FZF_ALT_C_COMMAND='fd --type d --hidden --follow --exclude .git --exclude .steam'
 export FZF_ALT_C_OPTS="--preview 'ls -p --color=always {} | head -200' --preview-window=right:50%"
 if [[ -n "$TMUX" ]]; then
   export FZF_TMUX_OPTS='-p 80%,60%'   # 80% width, 60% height
@@ -64,4 +64,13 @@ export PATH="$PATH:/home/sobczal/Applications"
 export PATH="$PATH:/home/sobczal/bin"
 
 # gradle
-export PATH=$PATH:/opt/gradle/gradle-7.6.4/bin
+export GRADLE_HOME=/opt/gradle/latest
+export PATH=$PATH:$GRADLE_HOME/bin
+
+# opencode
+export PATH=/home/sobczal/.opencode/bin:$PATH
+
+
+source <(talhelper completion zsh)
+source <(talosctl completion zsh)
+source <(flux completion zsh)
