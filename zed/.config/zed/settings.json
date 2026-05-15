@@ -1,0 +1,146 @@
+// Zed settings
+//
+// For information on how to configure Zed, see the Zed
+// documentation: https://zed.dev/docs/configuring-zed
+//
+// To see all of Zed's default settings without changing your
+// custom settings, run `zed: open default settings` from the
+// command palette (cmd-shift-p / ctrl-shift-p)
+{
+  "diff_view_style": "unified",
+  "cli_default_open_behavior": "existing_window",
+  "vim": {
+    "toggle_relative_line_numbers": true,
+  },
+  "relative_line_numbers": "enabled",
+  "context_servers": {
+    "playwright": {
+      "enabled": true,
+      "remote": false,
+      "command": "npx",
+      "args": [
+        "@playwright/mcp@latest"
+      ]
+    },
+    "Context7": {
+      "enabled": true,
+      "remote": false,
+      "command": "npx",
+      "args": [
+        "-y",
+        "@upstash/context7-mcp",
+        "--api-key",
+        "ctx7sk-4d9e0fa3-4564-4e90-ad0e-9040b68f197f",
+      ],
+    },
+  },
+  "agent": {
+    "notify_when_agent_waiting": "all_screens",
+    "play_sound_when_agent_done": "always",
+    "profiles": {
+      "reviewer": {
+        "default_model": {
+          "provider": "ollama",
+          "model": "reviewer-kimi-k2.6:latest",
+          "enable_thinking": false
+        },
+        "name": "Reviewer",
+        "tools": {
+          "terminal": true,
+          "spawn_agent": true,
+          "read_file": true,
+          "open": true,
+          "move_path": false,
+          "list_directory": true,
+          "grep": true,
+          "find_path": true,
+          "fetch": true,
+          "diagnostics": true
+        },
+        "enable_all_context_servers": false,
+        "context_servers": {}
+      }
+    },
+    "default_profile": "write",
+    "tool_permissions": {
+      "tools": {
+        "mcp:playwright:browser_network_requests": {
+          "default": "allow"
+        },
+        "mcp:playwright:browser_wait_for": {
+          "default": "allow"
+        },
+        "mcp:playwright:browser_console_messages": {
+          "default": "allow"
+        },
+        "mcp:playwright:browser_evaluate": {
+          "default": "allow"
+        },
+        "mcp:playwright:browser_take_screenshot": {
+          "default": "allow"
+        },
+        "mcp:playwright:browser_snapshot": {
+          "default": "allow"
+        },
+        "mcp:playwright:browser_click": {
+          "default": "allow"
+        },
+        "mcp:playwright:browser_type": {
+          "default": "allow"
+        },
+        "mcp:playwright:browser_fill_form": {
+          "default": "allow"
+        },
+        "mcp:playwright:browser_navigate": {
+          "default": "allow"
+        },
+        "terminal": {
+          "always_allow": [
+            {
+              "pattern": "^ls\\b",
+            },
+          ],
+        },
+        "mcp:Context7:resolve-library-id": {
+          "default": "allow",
+        },
+        "mcp:Context7:query-docs": {
+          "default": "allow",
+        },
+        "create_directory": {
+          "default": "allow",
+        },
+      },
+    },
+    "default_model": {
+      "provider": "ollama",
+      "model": "agent-kimi-k2.6:latest",
+      "enable_thinking": false,
+    },
+    "favorite_models": [],
+    "model_parameters": [],
+  },
+  "telemetry": {
+    "diagnostics": false,
+    "metrics": false,
+  },
+  "vim_mode": true,
+  "base_keymap": "VSCode",
+  "icon_theme": {
+    "mode": "system",
+    "light": "Zed (Default)",
+    "dark": "Zed (Default)",
+  },
+  "ui_font_size": 16,
+  "buffer_font_size": 15,
+  "theme": {
+    "mode": "system",
+    "light": "One Light",
+    "dark": "One Dark",
+  },
+  "languages": {
+    "Java": {
+      "tab_size": 2,
+    },
+  },
+}

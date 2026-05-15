@@ -1,0 +1,26 @@
+[
+  // 1. Your previous jk shortcut
+  {
+    "context": "Editor && vim_mode == insert",
+    "bindings": {
+      "j k": "vim::NormalBefore",
+    },
+  },
+  // 2. Autocomplete Navigation (n/p/y)
+  {
+    "context": "Editor && showing_completions",
+    "bindings": {
+      "n": "menu::SelectNext",
+      "p": "menu::SelectPrev",
+      "y": "editor::ConfirmCompletion",
+    },
+  },
+  // 3. Leader + d for Documentation (Hover)
+  // Replace "space" with your preferred leader key
+  {
+    "context": "Editor && vim_mode == normal",
+    "bindings": {
+      "space d": "editor::Hover",
+    },
+  },
+]
