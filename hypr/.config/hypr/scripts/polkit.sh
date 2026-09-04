@@ -1,4 +1,6 @@
 #!/bin/bash
+exec 9>"${XDG_RUNTIME_DIR:?}/hypr-polkit.lock"
+flock -n 9 || exit 0
 polkit=(
     "/usr/lib/polkit-gnome/polkit-gnome-authentication-agent-1"
     "/usr/libexec/hyprpolkitagent"
@@ -11,17 +13,15 @@ polkit=(
     "/usr/lib/policykit-1-gnome/polkit-gnome-authentication-agent-1"
 )
 
-executed=false
-
 for file in "${polkit[@]}"; do
     if [ -e "$file" ]; then
         echo "File $file found, executing command..."
+        if [[ "$file" == */hyprpolkitagent ]]; then
+            export QT_QUICK_CONTROLS_STYLE=org.hyprland.style
+        fi
         exec "$file"
-        executed=true
-        break
     fi
 done
 
-if [ "$executed" == false ]; then
-    echo "None of the specified files were found. Install a Polkit"
-fi
+echo "No Polkit authentication agent found" >&2
+exit 1

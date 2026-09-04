@@ -1,6 +1,7 @@
 format=<b>%a ⏵</b> %s\n%b
 sort=-time
-output=eDP-1
+font=JetBrainsMono Nerd Font 12
+# Follow the focused monitor on both desktop and laptop.
 layer=overlay
 anchor=top-center
 width=500

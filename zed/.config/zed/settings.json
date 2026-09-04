@@ -1,28 +1,86 @@
-// Zed settings
-//
-// For information on how to configure Zed, see the Zed
-// documentation: https://zed.dev/docs/configuring-zed
-//
-// To see all of Zed's default settings without changing your
-// custom settings, run `zed: open default settings` from the
-// command palette (cmd-shift-p / ctrl-shift-p)
 {
-  "diff_view_style": "unified",
-  "cli_default_open_behavior": "existing_window",
-  "vim": {
-    "toggle_relative_line_numbers": true,
+  "git_panel": {
+    "tree_view": false
   },
-  "relative_line_numbers": "enabled",
+  "diff_view_style": "split",
+  "ssh_connections": [
+    {
+      "host": "dev",
+      "args": [],
+      "projects": [
+        {
+          "paths": [
+            "/home/sobczal"
+          ]
+        },
+        {
+          "paths": [
+            "/home/sobczal/dev"
+          ]
+        },
+        {
+          "paths": [
+            "/home/sobczal/dev/core-circuitry/./"
+          ]
+        },
+        {
+          "paths": [
+            "/home/sobczal/dev/exercise-group-150/exercise-sheet-6/./"
+          ]
+        },
+        {
+          "paths": [
+            "/home/sobczal/dev/img"
+          ]
+        },
+        {
+          "paths": [
+            "/home/sobczal/dev/jobfire"
+          ]
+        },
+        {
+          "paths": [
+            "/home/sobczal/dev/pong/./"
+          ]
+        },
+        {
+          "paths": [
+            "/home/sobczal/dev/rc-log"
+          ]
+        },
+        {
+          "paths": [
+            "/home/sobczal/dev/rc-log/./"
+          ]
+        },
+        {
+          "paths": [
+            "/home/sobczal/rc-log"
+          ]
+        }
+      ],
+      "port_forwards": [
+        {
+          "local_port": 5173,
+          "remote_port": 5173
+        }
+      ]
+    }
+  ],
+  "cli_default_open_behavior": "existing_window",
+  "edit_predictions": {
+    "ollama": {
+      "model": "gemma4:e2b",
+    },
+  },
   "context_servers": {
     "playwright": {
       "enabled": true,
       "remote": false,
       "command": "npx",
-      "args": [
-        "@playwright/mcp@latest"
-      ]
+      "args": ["@playwright/mcp@latest"],
     },
-    "Context7": {
+    "context7": {
       "enabled": true,
       "remote": false,
       "command": "npx",
@@ -30,115 +88,158 @@
         "-y",
         "@upstash/context7-mcp",
         "--api-key",
-        "ctx7sk-4d9e0fa3-4564-4e90-ad0e-9040b68f197f",
+        "ctx7sk-cc4d7334-98cc-4d16-a6e2-ce328a944879",
       ],
     },
   },
   "agent": {
-    "notify_when_agent_waiting": "all_screens",
+    "show_turn_stats": true,
     "play_sound_when_agent_done": "always",
-    "profiles": {
-      "reviewer": {
-        "default_model": {
-          "provider": "ollama",
-          "model": "reviewer-kimi-k2.6:latest",
-          "enable_thinking": false
-        },
-        "name": "Reviewer",
-        "tools": {
-          "terminal": true,
-          "spawn_agent": true,
-          "read_file": true,
-          "open": true,
-          "move_path": false,
-          "list_directory": true,
-          "grep": true,
-          "find_path": true,
-          "fetch": true,
-          "diagnostics": true
-        },
-        "enable_all_context_servers": false,
-        "context_servers": {}
-      }
-    },
-    "default_profile": "write",
+    "notify_when_agent_waiting": "never",
+    "enable_feedback": false,
     "tool_permissions": {
       "tools": {
-        "mcp:playwright:browser_network_requests": {
-          "default": "allow"
-        },
-        "mcp:playwright:browser_wait_for": {
-          "default": "allow"
-        },
-        "mcp:playwright:browser_console_messages": {
-          "default": "allow"
+        "mcp:playwright:browser_press_key": {
+          "default": "allow",
         },
         "mcp:playwright:browser_evaluate": {
-          "default": "allow"
+          "default": "allow",
         },
-        "mcp:playwright:browser_take_screenshot": {
-          "default": "allow"
+        "mcp:playwright:browser_select_option": {
+          "default": "allow",
         },
-        "mcp:playwright:browser_snapshot": {
-          "default": "allow"
+        "mcp:playwright:browser_wait_for": {
+          "default": "allow",
         },
         "mcp:playwright:browser_click": {
-          "default": "allow"
+          "default": "allow",
         },
         "mcp:playwright:browser_type": {
-          "default": "allow"
+          "default": "allow",
         },
-        "mcp:playwright:browser_fill_form": {
-          "default": "allow"
+        "mcp:playwright:browser_console_messages": {
+          "default": "allow",
+        },
+        "mcp:playwright:browser_snapshot": {
+          "default": "allow",
+        },
+        "mcp:playwright:browser_take_screenshot": {
+          "default": "allow",
+        },
+        "mcp:playwright:browser_network_requests": {
+          "default": "allow",
         },
         "mcp:playwright:browser_navigate": {
-          "default": "allow"
+          "default": "allow",
         },
-        "terminal": {
+        "edit_file": {
           "always_allow": [
             {
-              "pattern": "^ls\\b",
+              "pattern": "^gitops/applications/garage\\-hot/",
             },
           ],
         },
-        "mcp:Context7:resolve-library-id": {
+        "mcp:context7:resolve-library-id": {
           "default": "allow",
         },
-        "mcp:Context7:query-docs": {
-          "default": "allow",
-        },
-        "create_directory": {
+        "mcp:context7:query-docs": {
           "default": "allow",
         },
       },
     },
+    "default_profile": "write",
     "default_model": {
       "provider": "ollama",
-      "model": "agent-kimi-k2.6:latest",
-      "enable_thinking": false,
+      "model": "glm-5.2:cloud",
+      "enable_thinking": true,
     },
     "favorite_models": [],
     "model_parameters": [],
   },
   "telemetry": {
-    "diagnostics": false,
-    "metrics": false,
+    "diagnostics": true,
+    "metrics": true,
   },
   "vim_mode": true,
-  "base_keymap": "VSCode",
-  "icon_theme": {
-    "mode": "system",
-    "light": "Zed (Default)",
-    "dark": "Zed (Default)",
-  },
+  "icon_theme": "Zed (Default)",
   "ui_font_size": 16,
   "buffer_font_size": 15,
   "theme": {
-    "mode": "system",
+    "mode": "dark",
     "light": "One Light",
     "dark": "One Dark",
   },
+  "relative_line_numbers": "enabled",
+  "vertical_scroll_margin": 10,
+  "horizontal_scroll_margin": 8,
+  "cursor_blink": false,
+  "scrollbar": { "show": "never" },
+  "scroll_beyond_last_line": "off",
+  "buffer_font_family": "JetBrainsMono Nerd Font Mono",
+  "terminal": {
+    "font_family": "JetBrainsMono Nerd Font Mono",
+    "font_size": 14,
+  },
+  "format_on_save": "on",
+  "autosave": "on_focus_change",
+  "vim": {
+    "use_system_clipboard": "always",
+    "use_smartcase_find": true,
+    "toggle_relative_line_numbers": true,
+    "highlight_on_yank_duration": 50,
+  },
+  "lsp": {
+    "rust-analyzer": {
+      "initialization_options": {
+        "cargo": {
+          "extraEnv": {
+            "DATABASE_URL": "postgres://postgres:password@localhost:5432/rc-log",
+          },
+        },
+      },
+    },
+    "deno": {
+      "settings": {
+        "deno": {
+          "enable": true,
+        },
+      },
+    },
+  },
   "languages": {
+    "JavaScript": {
+      "language_servers": [
+        "deno",
+        "!typescript-language-server",
+        "!vtsls",
+        "!eslint",
+      ],
+      "formatter": "language_server",
+    },
+    "TypeScript": {
+      "language_servers": [
+        "deno",
+        "!typescript-language-server",
+        "!vtsls",
+        "!eslint",
+      ],
+      "formatter": "language_server",
+    },
+    "CSS": {
+      "language_servers": [
+        "tailwindcss-intellisense-css",
+        "!vscode-css-language-server",
+      ],
+    },
+    "TSX": {
+      "language_servers": [
+        "deno",
+        "!typescript-language-server",
+        "!vtsls",
+        "!eslint",
+      ],
+      "formatter": "language_server",
+    },
     "Java": {
       "tab_size": 2,
     },

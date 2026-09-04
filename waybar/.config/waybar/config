@@ -37,20 +37,8 @@
             "default": "",
             "empty": ""
         },
-        "persistent-workspaces": {
-            "eDP-1": [
-                1,
-                2,
-                3,
-                4,
-                5,
-                6,
-                7,
-                8,
-                9,
-                10
-            ]
-        }
+        "all-outputs": false,
+        "show-special": false
     },
     "clock": {
         "format": "{:%I:%M:%S %p} ",

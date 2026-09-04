@@ -74,3 +74,7 @@ export PATH=/home/sobczal/.opencode/bin:$PATH
 source <(talhelper completion zsh)
 source <(talosctl completion zsh)
 source <(flux completion zsh)
+
+# >>> Codex installer >>>
+export PATH="/home/sobczal/.local/bin:$PATH"
+# <<< Codex installer <<<

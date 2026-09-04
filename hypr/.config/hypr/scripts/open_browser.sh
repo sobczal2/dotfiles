@@ -1,2 +1,2 @@
 #!/bin/bash
-xdg-open "http:// &"
+exec xdg-open about:blank
