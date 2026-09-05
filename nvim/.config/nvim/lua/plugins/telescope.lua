@@ -1,12 +1,26 @@
+local function builtin(name, opts)
+    return function()
+        require('telescope.builtin')[name](opts or {})
+    end
+end
+
+local function shortcuts()
+    require('core.shortcuts').show()
+end
+
 return {
     'nvim-telescope/telescope.nvim',
     tag = '0.1.8',
     dependencies = { 'nvim-lua/plenary.nvim' },
-    cmd = function()
-        local builtin = require 'telescope.builtin'
-        vim.keymap.set('n', '<leader>ff', builtin.find_files, { desc = '[F]ind [F]iles', noremap = true, silent = true })
-        vim.keymap.set('n', '<leader>gf', builtin.git_files, { desc = '[G]it [F]iles', noremap = true, silent = true })
-        vim.keymap.set('n', '<leader>fg', builtin.live_grep,
-            { desc = 'Telescope live grep', noremap = true, silent = true })
-    end,
+    cmd = 'Telescope',
+    keys = {
+        { '<leader>ff', builtin 'find_files', desc = 'Find files' },
+        { '<leader>gf', builtin 'git_files', desc = 'Git files' },
+        { '<leader>fg', builtin 'live_grep', desc = 'Find text in project' },
+        { '<leader>fb', builtin 'buffers', desc = 'Find buffers' },
+        { '<leader>fr', builtin 'oldfiles', desc = 'Find recent files' },
+        { '<leader>fd', builtin 'diagnostics', desc = 'Find diagnostics' },
+        { '<leader>?', shortcuts, desc = 'Search shortcuts' },
+        { '<leader>fk', shortcuts, desc = 'Find shortcuts' },
+    },
 }

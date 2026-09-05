@@ -24,10 +24,15 @@ return {
                 map('<leader>cd', telescope.lsp_document_symbols, '[C]ode: [D]ocument Symbols')
                 map('<leader>cw', telescope.lsp_dynamic_workspace_symbols, '[C]ode: [W]orkspace Symbols')
                 map('<leader>cr', vim.lsp.buf.rename, 'Code: [R]ename')
+                if vim.bo[event.buf].filetype ~= 'rust' then
+                    map('<leader>ca', vim.lsp.buf.code_action, 'Code: action')
+                end
+                map('<leader>ca', vim.lsp.buf.code_action, 'Code: action for selection', 'x')
                 local client = vim.lsp.get_client_by_id(event.data.client_id)
 
                 if client and client.name == 'ts_ls' then
                     client.server_capabilities.documentFormattingProvider = false
+                    client.server_capabilities.documentRangeFormattingProvider = false
                 end
             end,
         })
@@ -67,22 +72,17 @@ return {
             },
         }
 
-        require('mason').setup()
-
         local ensure_installed = vim.tbl_keys(servers or {})
         vim.list_extend(ensure_installed, {
             'stylua',
         })
         require('mason-tool-installer').setup { ensure_installed = ensure_installed }
 
-        require('mason-lspconfig').setup {
-            handlers = {
-                function(server_name)
-                    local server = servers[server_name] or {}
-                    server.capabilities = vim.tbl_deep_extend('force', {}, capabilities, server.capabilities or {})
-                    require('lspconfig')[server_name].setup(server)
-                end,
-            },
-        }
+        -- Apply overrides before Mason enables any servers. Rustaceanvim owns Rust.
+        for name, server in pairs(servers) do
+            server.capabilities = vim.tbl_deep_extend('force', {}, capabilities, server.capabilities or {})
+            vim.lsp.config(name, server)
+        end
+        require('mason-lspconfig').setup { automatic_enable = vim.tbl_keys(servers) }
     end,
 }

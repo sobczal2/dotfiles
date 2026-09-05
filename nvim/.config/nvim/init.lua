@@ -17,6 +17,7 @@ require('lazy').setup {
     require 'plugins.lualine',
     require 'plugins.treesitter',
     require 'plugins.telescope',
+    require 'plugins.which-key',
     require 'plugins.lspconfig',
     require 'plugins.nvim-cmp',
     require 'plugins.none-ls',
