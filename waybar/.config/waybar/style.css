@@ -19,7 +19,7 @@ tooltip {
     padding: 5px;
     margin: 10px 10px 0px 10px;
     border-radius: 10px;
-    background: @surface0;
+    background: alpha(@base, 0.75);
     border: 2px solid @mauve;
 }
 
@@ -27,7 +27,7 @@ tooltip {
     padding: 5px;
     margin: 10px 10px 0px 10px;
     border-radius: 10px;
-    background: @surface0;
+    background: alpha(@base, 0.75);
     border: 2px solid @mauve;
 }
 
@@ -35,11 +35,16 @@ tooltip {
     padding: 5px;
     margin: 10px 10px 0px 10px;
     border-radius: 10px;
-    background: @surface0;
+    background: alpha(@base, 0.75);
     border: 2px solid @mauve;
 }
 
 #clock:hover,
+#custom-notification:hover,
+#cpu:hover,
+#memory:hover,
+#custom-gpu:hover,
+#language:hover,
 #bluetooth:hover,
 #network:hover,
 #custom-music:hover,
@@ -77,6 +82,32 @@ tooltip {
 
 #workspaces button.empty.active {
     color: @sky;
+}
+
+#cpu,
+#memory,
+#custom-gpu,
+#language {
+    padding: 0px 5px;
+    margin-right: 7px;
+    color: @teal;
+    transition: all 0.2s ease;
+}
+
+#custom-gpu.hot {
+    color: @red;
+}
+
+#language {
+    color: @yellow;
+}
+
+#tray {
+    margin-right: 7px;
+}
+
+#tray > .needs-attention {
+    color: @red;
 }
 
 #bluetooth {
@@ -133,4 +164,14 @@ tooltip {
 
 #battery {
     padding: 0px 10px;
+}
+
+#custom-notification {
+    padding: 0px 8px 0px 10px;
+    color: @lavender;
+}
+
+#custom-notification.notification,
+#custom-notification.dnd-notification {
+    color: @peach;
 }

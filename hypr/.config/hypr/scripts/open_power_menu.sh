@@ -1,6 +1,3 @@
 #!/bin/bash
-if pgrep -x "wlogout" >/dev/null; then
-    exit 0
-fi
-
-wlogout --protocol layer-shell -b 6 -T 350 -B 350 &
+pgrep -x wlogout >/dev/null && exit 0
+exec wlogout --protocol layer-shell -b 5 -T 400 -B 400

@@ -1,0 +1,19 @@
+# Global cargo settings. Per-project .cargo/config.toml still overrides these.
+
+[target.x86_64-unknown-linux-gnu]
+# mold is the fastest linker for incremental debug builds (pacman: mold).
+rustflags = ["-C", "link-arg=-fuse-ld=mold"]
+
+# Debug info is most of target/'s size. Keep it for your own crates (debugger
+# and backtraces work) but not for dependencies, which you rarely step into.
+[profile.dev.package."*"]
+debug = false
+
+[profile.dev]
+# Split debug info is not relinked into every binary: faster links, smaller files.
+split-debuginfo = "unpacked"
+
+[cargo-new]
+vcs = "git"
+
+# Clean stale artifacts: `cargo sweep --time 14 -r ~/Dev` (pacman: cargo-sweep).

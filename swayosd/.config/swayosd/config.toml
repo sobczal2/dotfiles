@@ -1,0 +1,8 @@
+[server]
+top_margin = 0.85
+# Same headroom as before (pamixer --allow-boost).
+max_volume = 150
+min_brightness = 5
+show_percentage = true
+keyboard_backlight = true
+duration = 1200

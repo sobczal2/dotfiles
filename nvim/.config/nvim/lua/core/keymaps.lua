@@ -46,7 +46,7 @@ vim.keymap.set('n', '<leader>b', '<cmd> enew <CR>', opts 'New buffer') -- new bu
 vim.keymap.set('n', '<leader>|', '<C-w>v', opts 'Split vertically') -- split window vertically
 vim.keymap.set('n', '<leader>-', '<C-w>s', opts 'Split horizontally') -- split window horizontally
 vim.keymap.set('n', '<leader>se', '<C-w>=', opts 'Equalize splits') -- make split windows equal width & height
-vim.keymap.set('n', '<leader>xs', ':close<CR>', opts 'Close split') -- close current split window
+vim.keymap.set('n', '<leader>sc', '<cmd>close<CR>', opts 'Close split')
 
 -- navigate between splits
 vim.keymap.set('n', '<C-k>', ':wincmd k<CR>', opts 'Focus upper split')

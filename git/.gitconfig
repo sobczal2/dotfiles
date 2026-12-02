@@ -1,0 +1,42 @@
+[user]
+	name = Łukasz Sobczak
+	email = 81999946+sobczal2@users.noreply.github.com
+[core]
+	autocrlf = input
+	editor = nvim
+	pager = delta
+[interactive]
+	diffFilter = delta --color-only
+[delta]
+	navigate = true
+	line-numbers = true
+	syntax-theme = Catppuccin Mocha
+[credential]
+	# HTTPS tokens live in the GNOME keyring (gnome-keyring is part of the install),
+	# not in a plain-text ~/.git-credentials file.
+	helper = /usr/lib/git-core/git-credential-libsecret
+[init]
+	defaultBranch = main
+[push]
+	autoSetupRemote = true
+[pull]
+	rebase = true
+[rebase]
+	autoStash = true
+[rerere]
+	enabled = true
+[fetch]
+	prune = true
+[merge]
+	conflictStyle = zdiff3
+[diff]
+	algorithm = histogram
+	colorMoved = default
+[filter "lfs"]
+	smudge = git-lfs smudge -- %f
+	process = git-lfs filter-process
+	required = true
+	clean = git-lfs clean -- %f
+[include]
+	# Machine-local settings (signing key, work identity); not in the repo.
+	path = ~/.gitconfig.local

@@ -1,2 +1,3 @@
 #!/bin/bash
-exec xdg-open about:blank
+# Opens the default browser (mimeapps.list), whichever it is.
+exec uwsm app -- xdg-open about:blank

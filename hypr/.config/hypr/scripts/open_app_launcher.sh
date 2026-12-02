@@ -1,7 +1,4 @@
 #!/bin/bash
-
-if pgrep -x rofi >/dev/null; then
-    exit 0
-fi
-
-rofi -show drun -modi drun,filebrowser,run,window
+pgrep -x rofi >/dev/null && exit 0
+# Launch picked apps in their own systemd scope (uwsm), not as children of rofi.
+exec rofi -show drun -modi drun,run,window,filebrowser -run-command 'uwsm app -- {cmd}'

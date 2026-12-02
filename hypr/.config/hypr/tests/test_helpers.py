@@ -20,11 +20,11 @@ class Helpers(unittest.TestCase):
                         CALLS=str(self.log), PICTURES=str(self.root / 'Pictures'), MUTED='false',
                         ACTIVE_WINDOW='{}', CAPTURE_ARGS=str(self.root / 'geometry'))
         for name, body in {
-            'pamixer': 'case "$*" in *--get-mute*) echo "$MUTED";; *--get-volume*) echo 0;; *) printf "%s\\n" "$*" >> "$CALLS";; esac',
+            'satty': 'cat >/dev/null; printf "satty %s\\n" "$*" >> "$CALLS"',
             'notify-send': 'printf "%s\\n" "$*" >> "$CALLS"',
             'slurp': '[ -n "${SELECTION:-}" ] || exit 1; echo "$SELECTION"',
             'xdg-user-dir': '[ "$1" = PICTURES ] || exit 1; echo "$PICTURES"',
-            'grim': 'if [ "${FAIL_CAPTURE:-0}" = 1 ]; then exit 1; fi; printf "%s\\n" "$@" > "$CAPTURE_ARGS"; printf PNG > "${@: -1}"',
+            'grim': 'if [ "${FAIL_CAPTURE:-0}" = 1 ]; then exit 1; fi; printf "%s\\n" "$@" > "$CAPTURE_ARGS"; out="${@: -1}"; if [ "$out" = - ]; then printf PNG; else printf PNG > "$out"; fi',
             'wl-copy': 'cat >/dev/null',
             'hyprctl': 'printf "%s\\n" "$ACTIVE_WINDOW"',
         }.items():
@@ -35,19 +35,6 @@ class Helpers(unittest.TestCase):
     def run_script(self, name, arg):
         return subprocess.run(['bash', str(ROOT / 'scripts' / name), arg], env=self.env,
                               capture_output=True, text=True)
-
-    def test_zero_volume_is_numeric(self):
-        self.assertEqual(self.run_script('volume_control.sh', '--dec').returncode, 0)
-        self.assertIn('int:value:0', self.log.read_text())
-
-    def test_microphone_uses_source_toggle(self):
-        self.assertEqual(self.run_script('volume_control.sh', '--toggle-mic').returncode, 0)
-        self.assertIn('--default-source -t', self.log.read_text())
-
-    def test_muted_microphone_decrease_unmutes(self):
-        self.env['MUTED'] = 'true'
-        self.assertEqual(self.run_script('volume_control.sh', '--mic-dec').returncode, 0)
-        self.assertIn('--default-source -u', self.log.read_text())
 
     def test_cancel_does_not_capture_or_notify(self):
         self.assertEqual(self.run_script('screenshot.sh', '--area').returncode, 0)
@@ -73,6 +60,18 @@ class Helpers(unittest.TestCase):
         self.env['ACTIVE_WINDOW'] = json.dumps({'mapped': True, 'at': [-100, 40], 'size': [800, 600]})
         self.assertEqual(self.run_script('screenshot.sh', '--active').returncode, 0)
         self.assertEqual((self.root / 'geometry').read_text().splitlines()[:2], ['-g', '-100,40 800x600'])
+
+    def test_annotate_opens_satty_and_stops(self):
+        self.env['SELECTION'] = '10,20 300x400'
+        self.assertEqual(self.run_script('screenshot.sh', '--annotate').returncode, 0)
+        calls = self.log.read_text()
+        self.assertIn('satty --filename -', calls)
+        self.assertNotIn('Screenshot taken', calls)  # no second, regular capture
+        self.assertEqual(list((self.root / 'Pictures/Screenshots').glob('*.png')), [])
+
+    def test_annotate_cancel_does_nothing(self):
+        self.assertEqual(self.run_script('screenshot.sh', '--annotate').returncode, 0)
+        self.assertFalse(self.log.exists())
 
     def test_area_geometry(self):
         self.env['SELECTION'] = '10,20 300x400'

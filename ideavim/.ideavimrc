@@ -1,0 +1,51 @@
+" --- GENERAL SETTINGS ---
+set number                      " Show line numbers
+set relativenumber             " Relative numbers
+set clipboard=unnamedplus      " Share clipboard with system
+set ignorecase smartcase       " Smart case for searching
+set incsearch                  " Show matches as you type
+set hlsearch                   " Highlight matches
+set visualbell                 " No sound on errors
+set timeoutlen=500             " Quicker key sequences
+
+set clipboard=unnamedplus
+
+" Define leader key (e.g., Space or comma)
+let mapleader = " "
+
+" --- INSERT MODE ---
+" Use 'jk' to exit insert mode
+inoremap jk <Esc>
+
+" --- DELETE WITHOUT YANK ---
+nnoremap d "_d
+nnoremap D "_D
+nnoremap x "_x
+nnoremap X "_X
+vnoremap d "_d
+vnoremap x "_x
+
+" --- PASTE WITHOUT YANKING DELETED TEXT ---
+vnoremap p "_dP
+
+" --- SYSTEM CLIPBOARD ---
+nnoremap p "+p
+vnoremap p "+p
+nnoremap P "+P
+vnoremap P "+P
+
+" --- CODE ACTIONS / RENAME ---
+nnoremap <Leader>ca :action ShowIntentionActions<CR>
+nnoremap <Leader>cr :action RenameElement<CR>
+
+" --- WINDOW NAVIGATION ---
+nnoremap <C-h> <C-w>h
+nnoremap <C-j> <C-w>j
+nnoremap <C-k> <C-w>k
+nnoremap <C-l> <C-w>l
+
+nnoremap <C-s> :w<CR>
+
+nnoremap <Leader>ff :action GotoFile<CR>
+
+inoremap <C-y> <Esc>:action EditorChooseLookupItemReplace<CR>

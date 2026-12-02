@@ -1,0 +1,12 @@
+# Global defaults. Pin per project with `mise use <tool>@<version>` (writes mise.toml),
+# or let mise read .nvmrc / .go-version / .java-version / .tool-versions.
+# Python is managed by uv, .NET by pacman (dotnet-sdk).
+[tools]
+node = "lts"
+go = "latest"
+java = "temurin-21"
+gradle = "latest"
+bun = "latest"
+
+[settings]
+idiomatic_version_file_enable_tools = ["node", "go", "java"]

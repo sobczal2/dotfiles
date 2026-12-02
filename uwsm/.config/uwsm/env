@@ -1,0 +1,24 @@
+# Session environment for every uwsm-managed compositor, exported to systemd user
+# services too (waybar, swaync, apps launched with `uwsm app`). Plain POSIX sh.
+export EDITOR=nvim
+export VISUAL=nvim
+
+# Toolkits: native Wayland first, X11 fallback.
+export GDK_BACKEND=wayland,x11
+export QT_QPA_PLATFORM="wayland;xcb"
+export QT_WAYLAND_DISABLE_WINDOWDECORATION=1
+export QT_QPA_PLATFORMTHEME=qt6ct
+
+# Cursor (bibata-cursor-theme-bin from AUR).
+export XCURSOR_THEME=Bibata-Modern-Ice
+export XCURSOR_SIZE=24
+
+# OpenSSH's ssh-agent.socket user unit listens here.
+export SSH_AUTH_SOCK="$XDG_RUNTIME_DIR/ssh-agent.socket"
+
+# NVIDIA: VA-API video decode (libva-nvidia-driver) and GLX vendor selection.
+if [ -e /proc/driver/nvidia/version ]; then
+    export LIBVA_DRIVER_NAME=nvidia
+    export __GLX_VENDOR_LIBRARY_NAME=nvidia
+    export NVD_BACKEND=direct
+fi

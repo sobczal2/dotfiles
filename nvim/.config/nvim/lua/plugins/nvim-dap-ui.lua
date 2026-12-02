@@ -1,5 +1,5 @@
 return {
-    'mrcjkb/nvim-dap',
+    'mfussenegger/nvim-dap',
     dependencies = {
         'nvim-neotest/nvim-nio',
         'rcarriga/nvim-dap-ui',

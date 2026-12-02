@@ -10,10 +10,16 @@
         "hyprland/workspaces"
     ],
     "modules-right": [
+        "cpu",
+        "memory",
+        "custom/gpu",
+        "hyprland/language",
+        "tray",
         "bluetooth",
         "network",
         "clock",
-        "battery"
+        "battery",
+        "custom/notification"
     ],
     "pulseaudio/slider": {
         "min": 0,
@@ -22,7 +28,7 @@
         "expand": true
     },
     "custom/music": {
-        "format": "  {}",
+        "format": "  {}",
         "escape": true,
         "interval": 5,
         "tooltip": false,
@@ -33,35 +39,84 @@
     "hyprland/workspaces": {
         "format": "{icon}",
         "format-icons": {
-            "active": "",
-            "default": "",
-            "empty": ""
+            "active": "",
+            "default": "",
+            "empty": ""
         },
         "all-outputs": false,
         "show-special": false
     },
+    "cpu": {
+        "format": "  {usage}%",
+        "interval": 3,
+        "on-click": "hyprctl dispatch 'hl.dsp.workspace.toggle_special(\"monitor\")'"
+    },
+    "memory": {
+        "format": "  {percentage}%",
+        "interval": 5,
+        "tooltip-format": "{used:0.1f} / {total:0.1f} GiB",
+        "on-click": "hyprctl dispatch 'hl.dsp.workspace.toggle_special(\"monitor\")'"
+    },
+    "custom/gpu": {
+        "exec": "~/.config/waybar/scripts/gpu.sh",
+        "return-type": "json",
+        "interval": 5,
+        "format": "󰢮  {}",
+        "on-click": "hyprctl dispatch 'hl.dsp.workspace.toggle_special(\"monitor\")'"
+    },
+    "hyprland/language": {
+        "format": "  {}",
+        "format-pl": "PL",
+        "format-de": "DE",
+        "on-click": "hyprctl switchxkblayout all next"
+    },
+    "custom/notification": {
+        "tooltip": false,
+        "format": "{icon}",
+        "format-icons": {
+            "notification": "󱅫",
+            "none": "󰂚",
+            "dnd-notification": "󰂛",
+            "dnd-none": "󰂛",
+            "inhibited-notification": "󱅫",
+            "inhibited-none": "󰂚",
+            "dnd-inhibited-notification": "󰂛",
+            "dnd-inhibited-none": "󰂛"
+        },
+        "return-type": "json",
+        "exec-if": "which swaync-client",
+        "exec": "swaync-client --subscribe-waybar",
+        "on-click": "swaync-client --toggle-panel --skip-wait",
+        "on-click-right": "swaync-client --toggle-dnd --skip-wait",
+        "escape": true
+    },
+    "tray": {
+        "icon-size": 16,
+        "spacing": 8
+    },
     "clock": {
-        "format": "{:%I:%M:%S %p} ",
-        "interval": 1,
+        "format": "{:%H:%M}",
+        "interval": 60,
         "tooltip-format": "<tt>{calendar}</tt>",
         "calendar": {
             "format": {
-                "today": "<span color='#fAfBfC'><b>{}</b></span>"
+                "today": "<span color='#fab387'><b>{}</b></span>"
             }
         }
     },
     "network": {
-        "format-wifi": "  {essid}",
-        "format-ethernet": "",
-        "format-disconnected": "",
-        "on-click": "ghostty -e nmtui"
+        "format-wifi": "  {essid}",
+        "format-ethernet": "󰈀",
+        "format-disconnected": "󰖪",
+        "tooltip-format": "{ifname}: {ipaddr}",
+        "on-click": "uwsm app -- ghostty -e nmtui"
     },
     "bluetooth": {
         "format-on": "󰂯",
-        "format-off": "BT-off",
+        "format-off": "󰂲",
         "format-disabled": "󰂲",
         "format-connected": "󰂯  {device_alias}",
-        "on-click": "blueman-manager"
+        "on-click": "uwsm app -- blueman-manager"
     },
     "battery": {
         "bat": "BAT0",
@@ -71,7 +126,7 @@
             "critical": 15
         },
         "format": "{capacity}% {icon}",
-        "format-icons": ["", "", "", "", ""],
+        "format-icons": ["", "", "", "", ""],
         "max-length": 25
     }
 }

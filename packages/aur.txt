@@ -1,0 +1,7 @@
+# AUR packages, installed by bootstrap.sh with paru (bootstrapped from AUR).
+# group: desktop
+bibata-cursor-theme-bin flat-remix flat-remix-gtk wlogout fzf-tab-git pwvucontrol
+# group: apps
+google-chrome 1password spotify visual-studio-code-bin beekeeper-studio-bin zotero-bin minecraft-launcher
+# group: dev
+jetbrains-toolbox

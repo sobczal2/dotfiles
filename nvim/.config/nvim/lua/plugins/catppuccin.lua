@@ -6,13 +6,11 @@ return {
     opts = {
         flavour = 'mocha',
         integrations = {
-            alpha = true,
-            cmp = true,
+            blink_cmp = true,
             fidget = true,
-            flash = true,
             gitsigns = true,
-            harpoon = true,
             mason = true,
+            mini = { enabled = true },
             native_lsp = {
                 enabled = true,
                 virtual_text = {

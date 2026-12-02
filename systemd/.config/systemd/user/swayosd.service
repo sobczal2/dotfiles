@@ -1,0 +1,17 @@
+# The swayosd package ships no user unit for the OSD server; this one follows
+# the session like the packaged waybar/swaync units.
+[Unit]
+Description=SwayOSD on-screen display server
+Documentation=https://github.com/ErikReider/SwayOSD
+PartOf=graphical-session.target
+After=graphical-session.target
+ConditionEnvironment=WAYLAND_DISPLAY
+
+[Service]
+Type=simple
+ExecStart=/usr/bin/swayosd-server
+Restart=on-failure
+Slice=session.slice
+
+[Install]
+WantedBy=graphical-session.target

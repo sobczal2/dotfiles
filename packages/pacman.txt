@@ -1,0 +1,45 @@
+# Official-repo packages, installed by bootstrap.sh (`# group:` lines start a group;
+# run `./bootstrap.sh --skip <group>` to leave one out). Comments and blanks are ignored.
+
+# group: base  (pacstrap installs these during install.md step 5)
+base base-devel linux linux-headers linux-firmware intel-ucode sof-firmware
+btrfs-progs dosfstools ntfs-3g xfsprogs efibootmgr grub os-prober grub-btrfs inotify-tools
+snapper snap-pac zram-generator
+networkmanager iw sudo zsh git nano vim man-db reflector pacman-contrib smartmontools stow
+
+# group: nvidia
+nvidia-open nvidia-utils lib32-nvidia-utils nvidia-settings libva-nvidia-driver egl-wayland
+vulkan-tools nvtop
+
+# group: desktop
+hyprland hypridle hyprlock hyprpaper hyprpicker hyprpolkitagent hyprland-guiutils
+uwsm greetd greetd-tuigreet
+xdg-desktop-portal-hyprland xdg-desktop-portal-gtk xdg-user-dirs
+waybar swaync swayosd hyprsunset rofi rofi-emoji wtype cliphist wl-clipboard grim slurp satty
+pipewire pipewire-alsa pipewire-pulse wireplumber playerctl brightnessctl
+bluez bluez-utils blueman network-manager-applet
+gnome-keyring seahorse libsecret
+thunar thunar-archive-plugin thunar-volman tumbler ffmpegthumbnailer gvfs gvfs-mtp xarchiver
+qt5ct qt6ct kvantum kvantum-qt5 qt6-5compat nwg-look adw-gtk-theme
+ttf-jetbrains-mono-nerd ttf-jetbrains-mono ttf-fira-code ttf-droid noto-fonts noto-fonts-cjk
+noto-fonts-emoji otf-font-awesome ttf-nerd-fonts-symbols
+
+# group: shell
+ghostty tmux yazi poppler 7zip starship zoxide fzf fd ripgrep bat eza btop fastfetch jq tree unzip rsync wget
+zsh-autosuggestions zsh-syntax-highlighting zsh-completions direnv git-delta git-lfs lazygit
+neovim tree-sitter-cli luarocks
+
+# group: dev
+mise uv rustup cargo-sweep sccache mold clang llvm lldb gdb cmake nasm perf
+go python-pip npm typescript dotnet-sdk maven ghc swi-prolog typst
+docker docker-compose qemu-full
+kubectl kustomize helmfile k9s sops age
+ansible aws-cli mariadb-clients valkey dbeaver sqlitebrowser wireshark-qt nmap bind net-tools
+github-cli watchexec just
+
+# group: apps
+firefox obsidian discord obs-studio blender mpv mpv-mpris vlc vlc-plugins-extra eog zathura zathura-pdf-mupdf
+rclone qalculate-gtk gnome-system-monitor filelight mousepad imagemagick yt-dlp proton-vpn-gtk-app teamspeak3
+
+# group: gaming
+steam gamemode lib32-gamemode mangohud gamescope

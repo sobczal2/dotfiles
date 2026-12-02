@@ -1,0 +1,31 @@
+/* Catppuccin Mocha on top of the packaged default theme: only the variables change. */
+@import url("file:///etc/xdg/swaync/style.css");
+
+:root {
+  --cc-bg: rgba(30, 30, 46, 0.85);
+  --noti-border-color: rgba(203, 166, 247, 0.6);
+  --noti-bg: 30, 30, 46;
+  --noti-bg-alpha: 0.9;
+  --noti-bg-darker: rgb(24, 24, 37);
+  --noti-bg-hover: rgb(49, 50, 68);
+  --noti-bg-focus: rgba(69, 71, 90, 0.6);
+  --noti-close-bg: rgb(69, 71, 90);
+  --noti-close-bg-hover: rgb(88, 91, 112);
+  --text-color: rgb(205, 214, 244);
+  --text-color-disabled: rgb(108, 112, 134);
+  --bg-selected: rgb(203, 166, 247);
+  --border-radius: 10px;
+}
+
+* {
+  font-family: "JetBrainsMono Nerd Font";
+}
+
+.notification-row .notification-background .notification.critical {
+  border: 2px solid rgb(243, 139, 168);
+}
+
+.control-center .widget-buttons-grid > flowbox > flowboxchild > button.toggle:checked {
+  background: rgb(203, 166, 247);
+  color: rgb(17, 17, 27);
+}

@@ -5,7 +5,7 @@ return {
         'williamboman/mason-lspconfig.nvim',
         'WhoIsSethDaniel/mason-tool-installer.nvim',
         { 'j-hui/fidget.nvim', opts = {} },
-        'hrsh7th/cmp-nvim-lsp',
+        'saghen/blink.cmp',
     },
     config = function()
         vim.api.nvim_create_autocmd('LspAttach', {
@@ -38,17 +38,71 @@ return {
         })
 
         local capabilities = vim.lsp.protocol.make_client_capabilities()
-        capabilities = vim.tbl_deep_extend('force', capabilities, require('cmp_nvim_lsp').default_capabilities())
+        capabilities = require('blink.cmp').get_lsp_capabilities(capabilities)
         local servers = {
-            clangd = {},
+            clangd = { filetypes = { 'c', 'cpp', 'objc', 'objcpp', 'cuda' } },
             ts_ls = {},
-            html = { filetypes = { 'html', 'twig', 'hbs' } },
+            html = { filetypes = { 'html', 'twig', 'handlebars' } },
             cssls = {},
-            tailwindcss = {},
+            tailwindcss = {
+                root_dir = require('core.tailwind').root_dir,
+                filetypes = {
+                    'astro',
+                    'clojure',
+                    'htmldjango',
+                    'elixir',
+                    'eruby',
+                    'haml',
+                    'handlebars',
+                    'html',
+                    'htmlangular',
+                    'heex',
+                    'liquid',
+                    'markdown',
+                    'php',
+                    'twig',
+                    'css',
+                    'less',
+                    'sass',
+                    'scss',
+                    'stylus',
+                    'javascript',
+                    'javascriptreact',
+                    'rescript',
+                    'typescript',
+                    'typescriptreact',
+                    'vue',
+                    'svelte',
+                },
+                settings = {
+                    tailwindCSS = {
+                        files = {
+                            exclude = {
+                                '**/.git/**',
+                                '**/node_modules/**',
+                                '**/.hg/**',
+                                '**/.svn/**',
+                                '**/target/**',
+                                '**/dist/**',
+                                '**/build/**',
+                                '**/.next/**',
+                                '**/coverage/**',
+                                '**/.venv/**',
+                                '**/vendor/**',
+                            },
+                        },
+                    },
+                },
+            },
+            tinymist = {
+                settings = {
+                    formatterMode = 'typstyle',
+                },
+            },
             dockerls = {},
             sqlls = {},
             jsonls = {},
-            yamlls = {},
+            yamlls = { filetypes = { 'yaml' } },
             lua_ls = {
                 settings = {
                     Lua = {
@@ -73,9 +127,8 @@ return {
         }
 
         local ensure_installed = vim.tbl_keys(servers or {})
-        vim.list_extend(ensure_installed, {
-            'stylua',
-        })
+        -- Formatters used by conform.nvim.
+        vim.list_extend(ensure_installed, { 'stylua', 'prettier', 'shfmt', 'ruff' })
         require('mason-tool-installer').setup { ensure_installed = ensure_installed }
 
         -- Apply overrides before Mason enables any servers. Rustaceanvim owns Rust.
